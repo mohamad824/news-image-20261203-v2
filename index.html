@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thursday 3 December 2026 — The World in One Day</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1024px; height:1024px; overflow:hidden; }
+  body { background:#f3ead8; font-family:Georgia,'Times New Roman',serif; color:#1c1a16; }
+  .page { width:1024px; height:1024px; padding:8px 14px 4px; display:flex; flex-direction:column; gap:3px;
+          background:linear-gradient(180deg,#f7f0dd 0%,#f3ead8 60%,#efe4cd 100%); }
+  .page > * { flex-shrink:0; }
+  .kicker { display:flex; justify-content:space-between; font-family:Arial,Helvetica,sans-serif;
+            font-size:12px; font-weight:700; letter-spacing:2.2px; color:#7a1f1f; }
+  .masthead { text-align:center; margin-top:-2px; }
+  .masthead h1 { font-size:36px; font-weight:700; letter-spacing:.4px; line-height:1.02;
+                 text-shadow:0 1px 0 #fff8, 0 2px 3px #0002; }
+  .subdeck { color:#a12323; font-style:italic; font-size:14.5px; margin-top:1px; }
+  .rule { border-top:3px double #3a352a; margin-top:3px; }
+  /* stat strip: extruded blocks */
+  .stats { display:grid; grid-template-columns:repeat(6,1fr); gap:7px; }
+  .stat { position:relative; background:linear-gradient(180deg,#fffdf4 0%,#fbf5e2 55%,#efe3c2 100%);
+          border:1px solid #b9a97e; border-radius:5px; padding:3px 4px 4px; text-align:center;
+          box-shadow:0 3px 0 #c9b98d, 0 6px 8px #0003, inset 0 1px 0 #fff; }
+  .stat .n { font-size:20px; font-weight:700; color:#a12323; line-height:1.05;
+             text-shadow:0 1px 0 #fff, 0 2px 2px #0003; }
+  .stat .c { font-family:Arial,Helvetica,sans-serif; font-size:11px; color:#3d382c; line-height:1.15; }
+  /* timeline ribbon */
+  .ribbon { display:grid; grid-template-columns:repeat(6,1fr); background:linear-gradient(180deg,#22355e,#16233f);
+            border-radius:4px; box-shadow:0 3px 6px #0004, inset 0 1px 0 #ffffff33; overflow:hidden; }
+  .ribbon div { padding:2px 7px 2px; border-right:1px solid #ffffff2b; }
+  .ribbon div:last-child { border-right:none; }
+  .ribbon .t { font-family:Arial,Helvetica,sans-serif; font-size:11px; font-weight:700; letter-spacing:1.4px; color:#f2c94c; }
+  .ribbon .b { font-size:11px; color:#eef1f8; line-height:1.15; }
+  /* leads */
+  .leads { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .card { background:#fffdf6; border:1px solid #c4b48c; border-radius:5px; padding:5px 8px 6px;
+          box-shadow:0 3px 6px #0002, inset 0 1px 0 #fff; display:flex; flex-direction:column; }
+  .scene { border-radius:4px; overflow:hidden; box-shadow:inset 0 0 0 1px #0003, 0 2px 4px #0003; }
+  .tag { font-family:Arial,Helvetica,sans-serif; font-size:11px; font-weight:700; letter-spacing:.8px; color:#a12323; margin-top:4px; }
+  .lead h2 { font-size:17.5px; line-height:1.1; margin:2px 0 2px; }
+  .sum { font-size:11.8px; line-height:1.16; color:#2c2820; }
+  .srcrow { margin-top:auto; padding-top:2px; display:flex; justify-content:space-between; align-items:center; }
+  .src { font-family:Arial,Helvetica,sans-serif; font-size:11px; font-weight:700; color:#4a4436; }
+  .badge { font-family:Arial,Helvetica,sans-serif; font-size:10.5px; font-weight:700; letter-spacing:.6px;
+           color:#fff; border-radius:8px; padding:2px 8px; box-shadow:0 2px 3px #0003, inset 0 1px 0 #fff6; }
+  .b-conf { background:linear-gradient(180deg,#3f9e4d,#2b7a38); }
+  .b-off  { background:linear-gradient(180deg,#5b7fb8,#3d5f94); }
+  .b-rep  { background:linear-gradient(180deg,#9a8f7a,#7c7260); }
+  .b-today{ background:linear-gradient(180deg,#d64545,#b02a2a); }
+  /* grid */
+  .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; }
+  .gcard { background:#fffdf6; border:1px solid #c4b48c; border-radius:5px; padding:4px 7px 5px;
+           box-shadow:0 3px 5px #0002, inset 0 1px 0 #fff; display:flex; flex-direction:column; }
+  .gcard h3 { font-size:12.5px; line-height:1.12; margin:1px 0 2px; }
+  .gcard .sum { font-size:11.5px; line-height:1.16; }
+  .gcard .tag { font-size:10.5px; margin-top:3px; }
+  /* map row */
+  .maprow { display:grid; grid-template-columns:636px 1fr; gap:8px; }
+  .panel { background:#fffdf6; border:1px solid #c4b48c; border-radius:5px; padding:3px 8px;
+           box-shadow:0 3px 6px #0002, inset 0 1px 0 #fff; }
+  .panel h4 { font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:700; letter-spacing:1.2px; color:#22355e; }
+  .datecheck { border:2px solid #a12323; }
+  .datecheck h4 { color:#a12323; }
+  .datecheck p { font-size:11px; line-height:1.17; margin-top:1px; }
+  .datecheck b { color:#a12323; font-family:Arial,Helvetica,sans-serif; font-size:11px; letter-spacing:.4px; }
+  .datecheck .note { font-style:italic; color:#4a4436; margin-top:3px; font-size:11px; }
+  /* wire */
+  .wire { background:#fffdf6; border:1px solid #c4b48c; border-radius:5px; padding:4px 10px 4px;
+          box-shadow:0 3px 6px #0002, inset 0 1px 0 #fff; }
+  .wire h4 { font-family:Arial,Helvetica,sans-serif; font-size:12.5px; font-weight:700; letter-spacing:1.4px; color:#22355e; margin-bottom:1px; }
+  .wirecols { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+  .wire p { font-size:11.5px; line-height:1.06; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .wire .num { color:#a12323; font-weight:700; font-family:Arial,Helvetica,sans-serif; font-size:11.5px; }
+  .wire .wsrc { color:#6b6350; }
+  .footer { text-align:center; font-size:11.3px; color:#4a4436; line-height:1.2; }
+  .footer b { color:#2c2820; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker"><span>THE WORLD IN ONE DAY</span><span>36 STORIES · 9 REGIONS · THU 3 DEC 2026</span></div>
+  <div class="masthead">
+    <h1>Thursday 3 December 2026</h1>
+    <div class="subdeck">Kyiv counts its dead; Kim ends his Beijing visit; the UN charges war crimes in Lebanon.</div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">17+</div><div class="c">killed across Ukraine</div></div>
+    <div class="stat"><div class="n">224</div><div class="c">feared dead off Mauritania</div></div>
+    <div class="stat"><div class="n">4,000+</div><div class="c">Lebanon toll since March</div></div>
+    <div class="stat"><div class="n">363–166</div><div class="c">Delhi lower-house vote</div></div>
+    <div class="stat"><div class="n">20:14</div><div class="c">UTC · Clipper closest approach</div></div>
+    <div class="stat"><div class="n">4.5–2.5</div><div class="c">Sindarov leads Gukesh</div></div>
+  </div>
+
+  <div class="ribbon">
+    <div><div class="t">OVERNIGHT</div><div class="b">Kim wraps Beijing talks</div></div>
+    <div><div class="t">MORNING</div><div class="b">UN fallout: Türk urges action</div></div>
+    <div><div class="t">MIDDAY</div><div class="b">Kyiv counts its dead</div></div>
+    <div><div class="t">AFTERNOON</div><div class="b">Epstein bill to Trump's desk</div></div>
+    <div><div class="t">EVENING</div><div class="b">Rajya Sabha debates Delhi map</div></div>
+    <div><div class="t">TONIGHT</div><div class="b">Clipper 20:14 UTC · Gukesh Game 8</div></div>
+  </div>
+
+  <div class="leads">
+    <div class="card lead">
+      <div class="scene"><svg viewBox="0 11 320 62" width="100%" height="48">
+        <defs>
+          <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101d3d"/><stop offset=".7" stop-color="#1d2f57"/><stop offset="1" stop-color="#2c3f6e"/></linearGradient>
+          <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+          <linearGradient id="blk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a75"/><stop offset="1" stop-color="#1c2747"/></linearGradient>
+        </defs>
+        <rect width="320" height="86" fill="url(#sky1)"/>
+        <circle cx="282" cy="16" r="8" fill="#e8ecf7"/><circle cx="279" cy="14" r="7" fill="#101d3d"/>
+        <g fill="#cdd7f2"><circle cx="30" cy="12" r="1.3"/><circle cx="80" cy="8" r="1"/><circle cx="150" cy="14" r="1.2"/><circle cx="210" cy="9" r="1"/><circle cx="250" cy="20" r="1.1"/></g>
+        <polygon points="60,86 118,10 132,14 84,86" fill="url(#beam)"/>
+        <polygon points="240,86 196,16 208,12 262,86" fill="url(#beam)"/>
+        <g stroke="#f2c94c" stroke-width="1.4" fill="none" opacity=".9"><path d="M20,34 q30,-10 58,-4"/><path d="M180,26 q34,-8 62,2"/></g>
+        <g fill="#ffd76a"><circle cx="82" cy="29" r="2.2"/><circle cx="246" cy="29" r="2.2"/><circle cx="150" cy="20" r="1.8"/></g>
+        <g fill="#0e1730"><ellipse cx="160" cy="82" rx="150" ry="5"/></g>
+        <g><rect x="14" y="46" width="30" height="38" fill="url(#blk)"/><rect x="44" y="46" width="5" height="38" fill="#121c38"/>
+        <rect x="56" y="54" width="22" height="30" fill="url(#blk)"/><rect x="78" y="54" width="4" height="30" fill="#121c38"/></g>
+        <g><rect x="128" y="58" width="64" height="26" fill="#46598c"/><polygon points="128,58 160,44 192,58" fill="#5a6fa5"/>
+        <path d="M138,58 a22,16 0 0 1 44,0 z" fill="#7d90c2"/><rect x="158" y="36" width="4" height="9" fill="#9db0d8"/><circle cx="160" cy="34" r="2.6" fill="#f2c94c"/>
+        <g fill="#ffe9a8"><rect x="136" y="66" width="5" height="8"/><rect x="148" y="66" width="5" height="8"/><rect x="160" y="66" width="5" height="8"/><rect x="172" y="66" width="5" height="8"/></g></g>
+        <g><rect x="206" y="50" width="26" height="34" fill="url(#blk)"/><rect x="232" y="50" width="5" height="34" fill="#121c38"/>
+        <rect x="219" y="40" width="2.4" height="12" fill="#8fa3cf"/><rect x="221.4" y="40" width="11" height="6.5" fill="#2b2b2b"/><rect x="221.4" y="40" width="11" height="2.2" fill="#d64545"/><rect x="221.4" y="44.3" width="11" height="2.2" fill="#f2c94c"/></g>
+        <g><rect x="250" y="58" width="20" height="26" fill="url(#blk)"/><rect x="282" y="52" width="26" height="32" fill="url(#blk)"/></g>
+        <g fill="#ffe9a8" opacity=".95"><rect x="20" y="54" width="4" height="5"/><rect x="28" y="62" width="4" height="5"/><rect x="62" y="62" width="4" height="5"/><rect x="212" y="58" width="4" height="5"/><rect x="288" y="60" width="4" height="5"/><rect x="296" y="68" width="4" height="5"/></g>
+        <g fill="#ff9d5c"><circle cx="104" cy="70" r="3"/><circle cx="110" cy="66" r="2"/></g>
+      </svg></div>
+      <div class="tag">1 · EUROPE · UKRAINE — WAR</div>
+      <h2>Kyiv counts its dead: 17 killed in drone wave</h2>
+      <div class="sum">Drones struck Wed; 8 dead near Kyiv's Opera, German embassy hit, 6 at Kharkiv bus station. NATO warns of spillover.</div>
+      <div class="srcrow"><span class="src">SOURCE: Reuters</span><span class="badge b-conf">CONFIRMED</span></div>
+    </div>
+
+    <div class="card lead">
+      <div class="scene"><svg viewBox="0 11 320 62" width="100%" height="48">
+        <defs>
+          <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a8"/><stop offset="1" stop-color="#eec27e"/></linearGradient>
+          <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6e0"/><stop offset="1" stop-color="#e3d3a8"/></linearGradient>
+          <linearGradient id="train" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7d5a"/><stop offset="1" stop-color="#33502f"/></linearGradient>
+        </defs>
+        <rect width="320" height="86" fill="url(#sky2)"/>
+        <circle cx="42" cy="18" r="11" fill="#fff3cf"/>
+        <g fill="#0e1730" opacity=".14"><ellipse cx="160" cy="81" rx="150" ry="5"/></g>
+        <g><rect x="86" y="30" width="150" height="30" fill="url(#hall)"/>
+        <polygon points="80,30 161,16 242,30" fill="#b5533c"/><rect x="80" y="28" width="162" height="4" fill="#8f3f2a"/>
+        <g fill="#fffdf4"><rect x="94" y="34" width="7" height="26"/><rect x="110" y="34" width="7" height="26"/><rect x="126" y="34" width="7" height="26"/><rect x="142" y="34" width="7" height="26"/><rect x="158" y="34" width="7" height="26"/><rect x="174" y="34" width="7" height="26"/><rect x="190" y="34" width="7" height="26"/><rect x="206" y="34" width="7" height="26"/><rect x="222" y="34" width="7" height="26"/></g>
+        <rect x="86" y="58" width="150" height="4" fill="#c9b98d"/></g>
+        <g><polygon points="138,62 184,62 196,80 126,80" fill="#b02a2a"/><polygon points="138,62 184,62 188,68 134,68" fill="#c93b3b"/></g>
+        <g><rect x="66" y="14" width="2.4" height="34" fill="#6b6350"/><rect x="68.4" y="14" width="14" height="9" fill="#d64545"/>
+        <rect x="252" y="14" width="2.4" height="34" fill="#6b6350"/><rect x="254.4" y="14" width="14" height="9" fill="#2b4c9b"/><rect x="254.4" y="20" width="14" height="3" fill="#d64545"/></g>
+        <g><rect x="30" y="66" width="260" height="4" fill="#5a5142"/>
+        <rect x="44" y="54" width="86" height="13" rx="3" fill="url(#train)"/><rect x="136" y="54" width="86" height="13" rx="3" fill="url(#train)"/><rect x="228" y="54" width="52" height="13" rx="3" fill="url(#train)"/>
+        <g fill="#d8e6c8"><rect x="52" y="58" width="10" height="5"/><rect x="68" y="58" width="10" height="5"/><rect x="84" y="58" width="10" height="5"/><rect x="144" y="58" width="10" height="5"/><rect x="160" y="58" width="10" height="5"/><rect x="176" y="58" width="10" height="5"/><rect x="236" y="58" width="10" height="5"/></g>
+        <g fill="#222"><circle cx="60" cy="69" r="3"/><circle cx="100" cy="69" r="3"/><circle cx="152" cy="69" r="3"/><circle cx="196" cy="69" r="3"/><circle cx="244" cy="69" r="3"/></g></g>
+      </svg></div>
+      <div class="tag">2 · EAST ASIA · CHINA — DIPLOMACY</div>
+      <h2>Kim ends his Beijing visit, heads home</h2>
+      <div class="sum">First state visit in decades ends with talks and a banquet; Kim calls ties the "first strategic task".</div>
+      <div class="srcrow"><span class="src">SOURCE: BBC / KCNA</span><span class="badge b-conf">CONFIRMED</span></div>
+    </div>
+
+    <div class="card lead">
+      <div class="scene"><svg viewBox="0 11 320 62" width="100%" height="48">
+        <defs>
+          <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe9f7"/><stop offset="1" stop-color="#b9d2ee"/></linearGradient>
+          <linearGradient id="unb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa8dd"/><stop offset="1" stop-color="#4a74b8"/></linearGradient>
+        </defs>
+        <rect width="320" height="86" fill="url(#sky3)"/>
+        <g fill="#0e1730" opacity=".13"><ellipse cx="160" cy="81" rx="150" ry="5"/></g>
+        <g><rect x="30" y="26" width="120" height="38" fill="url(#unb)"/>
+        <g fill="#eaf2fd"><rect x="38" y="30" width="8" height="34"/><rect x="54" y="30" width="8" height="34"/><rect x="70" y="30" width="8" height="34"/><rect x="86" y="30" width="8" height="34"/><rect x="102" y="30" width="8" height="34"/><rect x="118" y="30" width="8" height="34"/><rect x="134" y="30" width="8" height="34"/></g>
+        <rect x="26" y="22" width="128" height="5" fill="#3d5f94"/><rect x="26" y="63" width="128" height="4" fill="#3d5f94"/>
+        <circle cx="90" cy="45" r="9" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M81,45 h18 M90,36 v18 M84,39 q6,4 12,0 M84,51 q6,-4 12,0" stroke="#fff" stroke-width="1.2" fill="none"/></g>
+        <g><rect x="176" y="34" width="34" height="42" fill="#fdf6e0"/><rect x="176" y="34" width="34" height="5" fill="#b5533c"/>
+        <g fill="#8a7f63"><rect x="181" y="44" width="24" height="2.4"/><rect x="181" y="50" width="24" height="2.4"/><rect x="181" y="56" width="18" height="2.4"/><rect x="181" y="62" width="21" height="2.4"/></g>
+        <polygon points="210,34 218,40 218,76 210,76" fill="#d8c9a0"/></g>
+        <g><polygon points="238,76 246,52 254,76" fill="#3f6b3a"/><polygon points="234,64 246,42 258,64" fill="#4c7d46"/><polygon points="240,52 246,34 252,52" fill="#5d9155"/><rect x="244" y="74" width="4" height="6" fill="#5a4632"/></g>
+        <g><rect x="268" y="56" width="20" height="20" fill="#c9b48c"/><polygon points="268,56 278,48 288,56" fill="#8a7f63"/>
+        <rect x="292" y="62" width="18" height="14" fill="#b8a37e"/><polygon points="292,62 301,56 310,62" fill="#77684e"/>
+        <g fill="#5a5142"><rect x="272" y="62" width="5" height="6"/><rect x="296" y="66" width="5" height="5"/></g>
+        <path d="M272,52 l4,-6 l3,5" stroke="#77684e" stroke-width="2" fill="none"/></g>
+      </svg></div>
+      <div class="tag">3 · MIDDLE EAST · LEBANON — LAW</div>
+      <h2>UN: war crimes in Lebanon, both sides</h2>
+      <div class="sum">War crimes by Israel, possibly crimes against humanity; Hezbollah attacks too. Türk urges action; Israel rejects it.</div>
+      <div class="srcrow"><span class="src">SOURCE: OHCHR / Reuters</span><span class="badge b-off">OFFICIAL</span></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="gcard">
+      <div class="scene"><svg viewBox="0 7 190 31" width="100%" height="24">
+        <rect width="190" height="46" fill="#bfe0ea"/><rect y="28" width="190" height="18" fill="#3d7ea6"/>
+        <path d="M0,30 q12,-4 24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t22,0" stroke="#dff2fa" stroke-width="2" fill="none"/>
+        <g><polygon points="62,30 118,30 108,38 72,38" fill="#8a4b2d"/><rect x="80" y="20" width="26" height="10" fill="#c9b48c"/><rect x="92" y="10" width="3" height="12" fill="#5a4632"/><polygon points="95,10 108,20 95,20" fill="#fdf6e0"/>
+        <polygon points="62,30 118,30 112,33 68,33" fill="#6e3a20"/></g>
+        <circle cx="160" cy="10" r="6" fill="#f2c94c"/>
+      </svg></div>
+      <div class="tag">4 · AFRICA · MIGRATION</div>
+      <h3>Mauritania boat toll put at 224</h3>
+      <div class="sum">Senegal: 171 of 395 survived; IOM verifies 100+ feared dead.</div>
+      <div class="srcrow"><span class="src">BBC / IOM</span><span class="badge b-rep">REPORTED</span></div>
+    </div>
+
+    <div class="gcard">
+      <div class="scene"><svg viewBox="0 7 190 31" width="100%" height="24">
+        <rect width="190" height="46" fill="#101d3d"/>
+        <g fill="#cdd7f2"><circle cx="20" cy="8" r="1.2"/><circle cx="70" cy="6" r="1"/><circle cx="150" cy="10" r="1.2"/><circle cx="180" cy="6" r="1"/></g>
+        <circle cx="52" cy="34" r="17" fill="#4a74b8"/><path d="M40,26 q8,-5 15,0 q-3,7 -10,6 q-6,-1 -5,-6" fill="#5d9155"/><path d="M58,40 q7,-3 11,2 q-4,4 -10,2 q-3,-2 -1,-4" fill="#5d9155"/>
+        <path d="M52,12 q60,-14 118,10" stroke="#f2c94c" stroke-width="2.4" fill="none"/>
+        <g><rect x="150" y="14" width="16" height="7" fill="#d8dee9"/><rect x="140" y="11" width="10" height="3" fill="#7fa8dd"/><rect x="166" y="11" width="10" height="3" fill="#7fa8dd"/><circle cx="158" cy="17.5" r="2" fill="#f2c94c"/></g>
+        <circle cx="178" cy="38" r="5" fill="#d8a86a"/><path d="M172,38 h12" stroke="#b5533c" stroke-width="1.6"/>
+      </svg></div>
+      <div class="tag">5 · SPACE · SCIENCE</div>
+      <h3>Clipper slingshots past Earth tonight</h3>
+      <div class="sum">20:14 UTC west of Africa; tests 9 instruments, bound for Jupiter.</div>
+      <div class="srcrow"><span class="src">NASA</span><span class="badge b-today">TODAY</span></div>
+    </div>
+
+    <div class="gcard">
+      <div class="scene"><svg viewBox="0 7 190 31" width="100%" height="24">
+        <rect width="190" height="46" fill="#16233f"/>
+        <g fill="#cdd7f2"><circle cx="30" cy="10" r="1.1"/><circle cx="100" cy="6" r="1"/><circle cx="165" cy="12" r="1.2"/></g>
+        <path d="M0,40 q95,-16 190,0" stroke="#4a74b8" stroke-width="5" fill="none"/>
+        <g><rect x="66" y="12" width="20" height="8" fill="#d8dee9"/><rect x="52" y="9" width="14" height="4" fill="#7fa8dd"/><rect x="86" y="9" width="14" height="4" fill="#7fa8dd"/></g>
+        <g><rect x="128" y="16" width="14" height="6" fill="#9aa7bd"/><rect x="118" y="14" width="10" height="3" fill="#5b7fb8"/><rect x="142" y="14" width="10" height="3" fill="#5b7fb8"/></g>
+        <path d="M88,16 L126,19" stroke="#d64545" stroke-width="2" stroke-dasharray="3 2"/>
+        <g fill="#ffd76a"><circle cx="126" cy="19" r="2.4"/><circle cx="122" cy="15" r="1.5"/><circle cx="130" cy="23" r="1.5"/></g>
+      </svg></div>
+      <div class="tag">6 · ASIA · SPACE SECURITY</div>
+      <h3>Pentagon: China tested a satellite killer</h3>
+      <div class="sum">Late-October test confirmed Wed; Beijing backs peaceful space.</div>
+      <div class="srcrow"><span class="src">Reuters</span><span class="badge b-conf">CONFIRMED</span></div>
+    </div>
+
+    <div class="gcard">
+      <div class="scene"><svg viewBox="0 7 190 31" width="100%" height="24">
+        <rect width="190" height="46" fill="#f6e3c2"/>
+        <g><rect x="55" y="16" width="80" height="22" fill="#fdf6e0"/><polygon points="50,16 95,6 140,16" fill="#b5533c"/>
+        <g fill="#e3d3a8"><rect x="62" y="20" width="6" height="18"/><rect x="74" y="20" width="6" height="18"/><rect x="86" y="20" width="6" height="18"/><rect x="98" y="20" width="6" height="18"/><rect x="110" y="20" width="6" height="18"/><rect x="122" y="20" width="6" height="18"/></g>
+        <circle cx="95" cy="13" r="4" fill="#f2c94c"/></g>
+        <g><rect x="20" y="30" width="18" height="9" fill="#7d9b76"/><rect x="152" y="30" width="18" height="9" fill="#7d9b76"/></g>
+        <g fill="#5a5142"><circle cx="30" cy="26" r="2.4"/><circle cx="160" cy="26" r="2.4"/></g>
+      </svg></div>
+      <div class="tag">7 · SOUTH ASIA · INDIA POLITICS</div>
+      <h3>Delhi votes today on new map</h3>
+      <div class="sum">Passed 363–166; seats 550 to 850, 33% women.</div>
+      <div class="srcrow"><span class="src">The Hindu</span><span class="badge b-today">TODAY</span></div>
+    </div>
+
+    <div class="gcard">
+      <div class="scene"><svg viewBox="0 7 190 31" width="100%" height="24">
+        <rect width="190" height="46" fill="#dbe9f7"/>
+        <g><rect x="58" y="18" width="74" height="20" fill="#fdfdf8"/><path d="M72,18 a23,14 0 0 1 46,0 z" fill="#9db0d8"/><rect x="93" y="2" width="4" height="7" fill="#5b7fb8"/>
+        <g fill="#c9d6ee"><rect x="64" y="24" width="6" height="14"/><rect x="76" y="24" width="6" height="14"/><rect x="88" y="24" width="6" height="14"/><rect x="100" y="24" width="6" height="14"/><rect x="112" y="24" width="6" height="14"/></g></g>
+        <g><rect x="140" y="26" width="26" height="14" fill="#fdf6e0"/><rect x="140" y="26" width="26" height="4" fill="#b5533c"/><rect x="145" y="33" width="16" height="2" fill="#8a7f63"/></g>
+        <rect x="24" y="34" width="30" height="6" fill="#7d9b76"/><rect x="140" y="40" width="30" height="4" fill="#7d9b76"/>
+      </svg></div>
+      <div class="tag">8 · NORTH AMERICA · U.S. POLITICS</div>
+      <h3>Epstein bill lands on Trump's desk</h3>
+      <div class="sum">Senate unanimous; House voted 419–4. Now to the President.</div>
+      <div class="srcrow"><span class="src">AP</span><span class="badge b-conf">CONFIRMED</span></div>
+    </div>
+
+    <div class="gcard">
+      <div class="scene"><svg viewBox="0 7 190 31" width="100%" height="24">
+        <rect width="190" height="46" fill="#e8eef2"/>
+        <rect y="34" width="190" height="12" fill="#b9c4a8"/>
+        <g stroke="#5a5142" stroke-width="2"><path d="M10,34 V14 M34,34 V14 M58,34 V14 M82,34 V14 M106,34 V14 M130,34 V14 M154,34 V14 M178,34 V14"/></g>
+        <path d="M4,18 H186 M4,26 H186" stroke="#8a7f63" stroke-width="1.6"/>
+        <g><rect x="88" y="6" width="16" height="11" fill="#fdf6e0"/><rect x="88" y="6" width="16" height="3.6" fill="#2b4c9b"/><rect x="88" y="9.6" width="16" height="3.6" fill="#222"/><rect x="88" y="13.2" width="16" height="3.6" fill="#fdf6e0"/></g>
+        <g><rect x="140" y="6" width="16" height="11" fill="#fdf6e0"/><rect x="140" y="6" width="16" height="3.6" fill="#fdf6e0"/><rect x="140" y="9.6" width="16" height="3.6" fill="#2b4c9b"/><rect x="140" y="13.2" width="16" height="3.6" fill="#d64545"/></g>
+      </svg></div>
+      <div class="tag">9 · EUROPE · SECURITY</div>
+      <h3>Estonia shuts its Russia border</h3>
+      <div class="sum">Shut 6+ months over sabotage; Lithuania troops to the border.</div>
+      <div class="srcrow"><span class="src">AP</span><span class="badge b-conf">CONFIRMED</span></div>
+    </div>
+
+    <div class="gcard">
+      <div class="scene"><svg viewBox="0 7 190 31" width="100%" height="24">
+        <rect width="190" height="46" fill="#f7e8c8"/>
+        <g><rect x="60" y="18" width="70" height="20" fill="#fdf6e0"/><polygon points="55,18 95,8 135,18" fill="#8f3f2a"/>
+        <g fill="#e3d3a8"><rect x="66" y="22" width="6" height="16"/><rect x="78" y="22" width="6" height="16"/><rect x="90" y="22" width="6" height="16"/><rect x="102" y="22" width="6" height="16"/><rect x="114" y="22" width="6" height="16"/></g></g>
+        <g><rect x="146" y="8" width="2.4" height="24" fill="#6b6350"/><rect x="148.4" y="8" width="15" height="10" fill="#d64545"/><rect x="148.4" y="11" width="15" height="4" fill="#f2c94c"/></g>
+        <g fill="#5a5142"><circle cx="40" cy="32" r="2.6"/><circle cx="50" cy="32" r="2.6"/><circle cx="150" cy="34" r="2.6"/></g>
+        <rect x="16" y="38" width="158" height="4" fill="#c9b98d"/>
+      </svg></div>
+      <div class="tag">10 · EUROPE · SPAIN POLITICS</div>
+      <h3>Spain turns right: Feijóo to govern</h3>
+      <div class="sum">PP+Vox 184 seats; far right nears power first time since Franco.</div>
+      <div class="srcrow"><span class="src">AP</span><span class="badge b-conf">CONFIRMED</span></div>
+    </div>
+
+    <div class="gcard">
+      <div class="scene"><svg viewBox="0 7 190 31" width="100%" height="24">
+        <rect width="190" height="46" fill="#cfdbe8"/>
+        <g stroke="#7fa8dd" stroke-width="1.6"><path d="M20,4 l-4,8 M45,4 l-4,8 M70,4 l-4,8 M95,4 l-4,8 M120,4 l-4,8 M145,4 l-4,8 M170,4 l-4,8"/></g>
+        <rect y="34" width="190" height="12" fill="#3d7ea6"/>
+        <g><polygon points="24,34 40,20 56,34" fill="#e8eef2"/><polygon points="40,20 56,34 48,34" fill="#c3d2e0"/>
+        <polygon points="66,34 82,20 98,34" fill="#e8eef2"/><polygon points="82,20 98,34 90,34" fill="#c3d2e0"/>
+        <polygon points="108,34 124,20 140,34" fill="#e8eef2"/><polygon points="124,20 140,34 132,34" fill="#c3d2e0"/></g>
+        <g><rect x="152" y="22" width="24" height="12" fill="#fdfdf8"/><path d="M164,24 v8 M160,28 h8" stroke="#d64545" stroke-width="2.4"/></g>
+      </svg></div>
+      <div class="tag">11 · GAZA · HUMANITARIAN</div>
+      <h3>Storm floods 20,000 Gaza tents</h3>
+      <div class="sum">20,000 tents flooded; two MSF staff killed in a clinic strike.</div>
+      <div class="srcrow"><span class="src">Al Jazeera / MSF</span><span class="badge b-rep">REPORTED</span></div>
+    </div>
+
+    <div class="gcard">
+      <div class="scene"><svg viewBox="0 7 190 31" width="100%" height="24">
+        <rect width="190" height="46" fill="#b9c9d9"/>
+        <ellipse cx="60" cy="10" rx="34" ry="9" fill="#5b6b7d"/><ellipse cx="130" cy="8" rx="40" ry="10" fill="#4a5a6c"/>
+        <g stroke="#7fa8dd" stroke-width="1.8"><path d="M30,16 l-5,10 M55,16 l-5,10 M80,16 l-5,10 M105,16 l-5,10 M130,16 l-5,10 M155,16 l-5,10"/></g>
+        <polygon points="0,46 60,28 120,40 190,30 190,46" fill="#7d6a4f"/>
+        <polygon points="0,46 60,28 90,34 40,46" fill="#8f7a5c"/>
+        <g><rect x="140" y="26" width="18" height="12" fill="#e8dcc0"/><polygon points="138,26 149,20 160,26" fill="#8f3f2a"/></g>
+        <path d="M20,42 q30,-6 60,0 t70,0" stroke="#3d7ea6" stroke-width="3" fill="none"/>
+      </svg></div>
+      <div class="tag">12 · NORTH AMERICA · WEATHER</div>
+      <h3>California storm: 10.3 inches in a day</h3>
+      <div class="sum">Floods, mudslides; 1 presumed dead, 20,000 without power.</div>
+      <div class="srcrow"><span class="src">AP / NWS</span><span class="badge b-conf">CONFIRMED</span></div>
+    </div>
+
+    <div class="gcard">
+      <div class="scene"><svg viewBox="0 7 190 31" width="100%" height="24">
+        <rect width="190" height="46" fill="#3a2f22"/>
+        <g><rect x="45" y="8" width="100" height="32" fill="#e8dcc0"/>
+        <g fill="#8a6a42"><rect x="57.5" y="8" width="12.5" height="8"/><rect x="82.5" y="8" width="12.5" height="8"/><rect x="107.5" y="8" width="12.5" height="8"/><rect x="132.5" y="8" width="12.5" height="8"/><rect x="45" y="16" width="12.5" height="8"/><rect x="70" y="16" width="12.5" height="8"/><rect x="95" y="16" width="12.5" height="8"/><rect x="120" y="16" width="12.5" height="8"/><rect x="57.5" y="24" width="12.5" height="8"/><rect x="82.5" y="24" width="12.5" height="8"/><rect x="107.5" y="24" width="12.5" height="8"/><rect x="132.5" y="24" width="12.5" height="8"/><rect x="45" y="32" width="12.5" height="8"/><rect x="70" y="32" width="12.5" height="8"/><rect x="95" y="32" width="12.5" height="8"/><rect x="120" y="32" width="12.5" height="8"/></g></g>
+        <g fill="#fdfdf8"><circle cx="76" cy="20" r="3.4"/><rect x="73" y="23" width="6" height="4"/></g>
+        <g fill="#222"><circle cx="113" cy="28" r="3.4"/><rect x="110" y="31" width="6" height="4"/></g>
+        <g fill="#f2c94c"><circle cx="24" cy="16" r="3"/><circle cx="166" cy="16" r="3"/></g>
+      </svg></div>
+      <div class="tag">13 · EUROPE · CHESS</div>
+      <h3>Gukesh must win: Game 8 today</h3>
+      <div class="sum">Sindarov leads 4.5–2.5 after Game 7 escape; Gukesh White.</div>
+      <div class="srcrow"><span class="src">FIDE</span><span class="badge b-today">TODAY</span></div>
+    </div>
+  </div>
+
+  <div class="maprow">
+    <div class="panel">
+      <h4>WHERE IT HAPPENED — 13 PINNED STORIES · CLIPPER ORBIT IN GOLD</h4>
+      <svg id="map" viewBox="0 0 644 116" width="100%" height="116">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe4f2"/><stop offset="1" stop-color="#a9cbe6"/></linearGradient>
+          <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d9ae"/><stop offset="1" stop-color="#cdb87e"/></linearGradient>
+          <radialGradient id="pin" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#5b7fb8"/><stop offset=".6" stop-color="#22355e"/><stop offset="1" stop-color="#131f3a"/></radialGradient>
+          <filter id="ps" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#000" flood-opacity=".4"/></filter>
+        </defs>
+        <rect width="644" height="116" fill="url(#sea)"/>
+        <g id="lands" fill="url(#land)" stroke="#8a7a4e" stroke-width="1" stroke-linejoin="round"></g>
+        <g font-family="Georgia,serif" font-style="italic" fill="#4a6b8a">
+          <text x="52" y="106" font-size="11">PACIFIC</text>
+          <text x="296" y="112" font-size="11">ATLANTIC</text>
+          <text x="470" y="106" font-size="11">INDIAN OCEAN</text>
+        </g>
+        <g id="orbit"></g>
+        <g id="pins"></g>
+      </svg>
+    </div>
+    <div class="panel datecheck">
+      <h4>DATE CHECK — READ BEFORE YOU SHARE</h4>
+      <p><b>STRUCK 2 DEC</b> — Kyiv drone wave; today Ukraine counts the dead.</p>
+      <p><b>DIED 1 DEC</b> — Warren Buffett, 96; today the tributes.</p>
+      <p><b>PUBLISHED 1 DEC</b> — UN Lebanon report; today the fallout.</p>
+      <p><b>ELECTION 29 NOV</b> — Spain's vote; today Feijóo forms a government.</p>
+      <p><b>CAPSIZED 1 DEC</b> — Mauritania boat; today the toll is disputed.</p>
+      <p><b>NOT 3 DEC</b> — Alaska 7.5 (29–30 Nov), Mexico 6.8 (30 Nov) out.</p>
+      <p class="note">Map pins 1–13 mark the pinned stories; the gold arc is Clipper's path past Earth tonight.</p>
+    </div>
+  </div>
+
+  <div class="wire">
+    <h4>THE WIRE — 23 MORE BRIEFS (14–36)</h4>
+    <div class="wirecols">
+      <div>
+        <p><span class="num">14</span> Nvidia's top lawyer grilled over chips in China <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">15</span> Oil jumps on Hormuz fears: Brent $96.32, gold $3,672 <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">16</span> Buffett tributes: "Oracle of Omaha" died 1 Dec at 96 <span class="wsrc">— AP</span></p>
+        <p><span class="num">17</span> Michael Caine dies at 93; two Oscars <span class="wsrc">— BBC</span></p>
+        <p><span class="num">18</span> Pope condemns West Bank church fires <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">19</span> UAE pulls out of Sudan peace group <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">20</span> Trump clears Syria for U.S. military aid <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">21</span> Judge approves Epstein estate $35m settlement <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">22</span> Israel demolishes six settler outposts <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">23</span> Eisenkot nears coalition to form Israel government <span class="wsrc">— AP</span></p>
+        <p><span class="num">24</span> Germany plans €6.7bn space defence package <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">25</span> Rubio warns Ukraine spillover "unimaginable" <span class="wsrc">— AP</span></p>
+      </div>
+      <div>
+        <p><span class="num">26</span> Canada AI hack breaches portal, 125,000 documents <span class="wsrc">— CBC</span></p>
+        <p><span class="num">27</span> Senegal asks TikTok to remove migrant-boat videos <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">28</span> Russia: Ukraine used Albanian coast vs ships off Libya <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">29</span> Mexico lawmakers camp in electoral authority <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">30</span> Yen breaks 160 per dollar <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">31</span> Dutch PM: U.S. ASML tightening "extremely unwise" <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">32</span> OpenAI models solve UK's hardest cyber test <span class="wsrc">— FT</span></p>
+        <p><span class="num">33</span> "Slopaganda" is Oxford Word of the Year <span class="wsrc">— OUP</span></p>
+        <p><span class="num">34</span> India–NZ Test series ends 0–0; Rahul player of series <span class="wsrc">— ESPN</span></p>
+        <p><span class="num">35</span> Sensex falls 852 to 83,630 ahead of RBI <span class="wsrc">— Reuters</span></p>
+        <p><span class="num">36</span> PNG parliament rejects Bougainville independence <span class="wsrc">— AP</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Every story here happened, or was first reported, on <b>Thursday 3 December 2026</b> unless date-noted. Scenes are drawn in 3D, not photographs.<br>
+    <b>CONFIRMED</b> = 2+ major outlets · <b>OFFICIAL</b> = authority's word · <b>REPORTED</b> = one outlet · <b>TODAY</b> = happening today.
+  </div>
+</div>
+
+<script>
+(function(){
+  var W=644,H=116,LAT_TOP=84,LAT_BOT=-58;
+  function X(lon){return (lon+180)/360*W;}
+  function Y(lat){return (LAT_TOP-lat)/(LAT_TOP-LAT_BOT)*H;}
+  var NS='http://www.w3.org/2000/svg';
+  var lands=[
+    [[-168,66],[-165,60],[-158,58],[-152,60],[-145,70],[-140,70],[-135,69],[-125,70],[-117,69],[-110,68],[-100,69],[-95,69],[-90,69],[-85,66],[-82,66],[-80,62],[-78,62],[-76,68],[-72,62],[-65,60],[-60,55],[-65,50],[-70,45],[-68,44],[-70,42],[-74,40],[-76,35],[-80,32],[-81,26],[-80,25],[-82,28],[-85,30],[-89,30],[-94,29],[-97,26],[-97,22],[-94,18],[-90,15],[-86,13],[-83,9],[-79,9],[-77,7],[-80,9],[-84,12],[-88,14],[-92,15],[-95,16],[-97,16],[-102,18],[-105,20],[-108,23],[-110,24],[-114,29],[-117,33],[-122,37],[-124,42],[-124,47],[-128,51],[-132,56],[-140,60],[-152,59],[-162,58]],
+    [[-45,60],[-42,65],[-40,70],[-32,68],[-22,70],[-20,76],[-25,80],[-35,82],[-50,80],[-58,76],[-55,70],[-53,64]],
+    [[-77,7],[-75,10],[-72,12],[-64,10],[-60,8],[-52,5],[-50,0],[-44,-3],[-35,-8],[-39,-13],[-40,-20],[-42,-23],[-48,-26],[-52,-33],[-57,-38],[-62,-39],[-65,-41],[-65,-45],[-67,-50],[-69,-54],[-71,-54],[-74,-50],[-74,-44],[-73,-37],[-72,-30],[-70,-20],[-70,-18],[-75,-15],[-77,-12],[-80,-5],[-80,1],[-77,4]],
+    [[-6,35],[0,36],[10,37],[11,34],[20,32],[25,32],[30,31],[32,31],[34,28],[35,24],[38,22],[40,15],[43,12],[48,11],[51,12],[48,5],[42,-2],[40,-10],[40,-16],[36,-20],[33,-26],[28,-33],[20,-35],[17,-32],[14,-22],[13,-12],[9,-1],[9,4],[4,6],[-2,5],[-8,5],[-13,8],[-17,15],[-16,21],[-15,27],[-10,31]],
+    [[43,-12],[47,-13],[50,-16],[49,-20],[47,-24],[45,-25],[44,-20],[43,-16]],
+    [[-9,43],[-9,37],[-6,36],[-2,37],[0,39],[3,42],[7,44],[10,44],[12,46],[14,45],[18,42],[19,40],[16,38],[16,40],[19,42],[23,36],[26,38],[27,37],[30,36],[36,36],[36,33],[34,31],[35,29],[39,21],[43,12],[45,12],[52,15],[55,17],[59,22],[57,26],[51,28],[50,29],[48,30],[54,26],[57,27],[61,25],[66,25],[72,20],[73,16],[76,10],[77,8],[80,13],[80,15],[84,19],[88,22],[92,16],[94,17],[97,16],[100,8],[103,1],[104,9],[106,9],[109,15],[110,20],[114,22],[118,25],[120,28],[122,31],[120,34],[122,37],[124,40],[127,40],[130,42],[132,43],[135,45],[138,46],[140,48],[142,50],[140,52],[142,54],[156,51],[160,55],[162,60],[170,66],[178,65],[178,68],[170,70],[160,70],[150,72],[140,72],[130,72],[120,73],[110,74],[100,77],[90,75],[80,73],[70,72],[60,69],[50,69],[45,68],[40,67],[35,67],[31,70],[25,71],[18,69],[14,67],[12,65],[5,61],[5,58],[8,57],[10,57],[18,56],[21,55],[24,58],[28,59],[30,60],[28,62],[24,66],[23,65],[21,61],[18,60],[17,58],[12,55],[8,54],[5,53],[0,52],[-2,50],[-5,48],[-2,44]],
+    [[-5,50],[-3,53],[-5,55],[-3,58],[-1,57],[0,53],[1,51]],
+    [[95,5],[100,0],[104,-3],[106,-6],[102,-4],[98,2]],
+    [[109,1],[113,4],[117,6],[119,1],[117,-2],[113,-3],[110,-2]],
+    [[106,-6],[110,-7],[114,-8],[114,-9],[107,-8]],
+    [[131,-1],[136,-2],[141,-3],[146,-6],[150,-9],[147,-9],[142,-8],[137,-7],[132,-4]],
+    [[130,31],[133,34],[137,35],[140,36],[141,40],[142,44],[140,42],[139,38],[135,34],[131,33]],
+    [[113,-22],[114,-28],[115,-34],[118,-35],[124,-33],[130,-32],[132,-32],[135,-35],[138,-35],[140,-38],[145,-38],[150,-37],[153,-32],[153,-27],[151,-24],[146,-19],[142,-11],[142,-17],[140,-18],[136,-15],[135,-12],[132,-11],[130,-12],[126,-14],[122,-17],[118,-20]],
+    [[167,-46],[172,-44],[174,-41],[176,-38],[178,-37],[175,-40],[173,-42],[169,-46]]
+  ];
+  var lg=document.getElementById('lands');
+  lands.forEach(function(poly){
+    var p=document.createElementNS(NS,'polygon');
+    p.setAttribute('points',poly.map(function(c){return X(c[0]).toFixed(1)+','+Y(c[1]).toFixed(1);}).join(' '));
+    lg.appendChild(p);
+  });
+  // Clipper orbit arc: approaches from NW, closest at (-5,-25), leaves SE
+  var og=document.getElementById('orbit');
+  var arc=document.createElementNS(NS,'path');
+  var a1=[X(-52),Y(30)],a2=[X(-25),Y(-5)],a3=[X(30),Y(-40)];
+  arc.setAttribute('d','M'+a1[0]+','+a1[1]+' Q'+X(-38)+','+Y(12)+' '+a2[0]+','+a2[1]+' Q'+X(-6)+','+Y(-26)+' '+a3[0]+','+a3[1]);
+  arc.setAttribute('fill','none');arc.setAttribute('stroke','#d9a51f');arc.setAttribute('stroke-width','2.6');
+  arc.setAttribute('filter','url(#ps)');
+  og.appendChild(arc);
+  var sc=document.createElementNS(NS,'g');
+  sc.innerHTML='<rect x="-7" y="-2.5" width="14" height="5" rx="1.5" fill="#f4f6fb" stroke="#8a7a4e"/><rect x="-14" y="-1.6" width="6" height="3.2" fill="#7fa8dd"/><rect x="8" y="-1.6" width="6" height="3.2" fill="#7fa8dd"/>';
+  sc.setAttribute('transform','translate('+a2[0]+','+a2[1]+') rotate(24)');
+  og.appendChild(sc);
+  // pins: [n, lat, lon, dx, dy] dx/dy = disc offset in px from true point
+  var pins=[
+    [1,50.4,30.5,10,-9],[2,39.9,116.4,0,0],[3,33.9,35.5,11,7],[4,20.0,-17.9,0,0],
+    [5,-5,-25,-2,14],[6,35,105,0,0],[7,28.6,77.2,0,0],[8,38.9,-77.0,0,0],
+    [9,59.4,24.7,-2,-11],[10,40.4,-3.7,-12,2],[11,31.5,34.5,-6,11],[12,34.2,-118.9,0,0],
+    [13,46.2,6.1,-13,-8]
+  ];
+  var pg=document.getElementById('pins');
+  pins.forEach(function(p){
+    var tx=X(p[2]),ty=Y(p[1]),cx=tx+p[3],cy=ty+p[4];
+    if(p[3]||p[4]){
+      var ln=document.createElementNS(NS,'line');
+      ln.setAttribute('x1',cx);ln.setAttribute('y1',cy);ln.setAttribute('x2',tx);ln.setAttribute('y2',ty);
+      ln.setAttribute('stroke','#22355e');ln.setAttribute('stroke-width','1.3');
+      pg.appendChild(ln);
+      var dot=document.createElementNS(NS,'circle');
+      dot.setAttribute('cx',tx);dot.setAttribute('cy',ty);dot.setAttribute('r','2.2');dot.setAttribute('fill','#22355e');
+      pg.appendChild(dot);
+    }
+    var c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r','13');
+    c.setAttribute('fill','url(#pin)');c.setAttribute('stroke','#f7f0dd');c.setAttribute('stroke-width','1.6');
+    c.setAttribute('filter','url(#ps)');
+    pg.appendChild(c);
+    var t=document.createElementNS(NS,'text');
+    t.setAttribute('x',cx);t.setAttribute('y',cy+4.4);t.setAttribute('text-anchor','middle');
+    t.setAttribute('font-family','Arial,Helvetica,sans-serif');t.setAttribute('font-size','12.5');
+    t.setAttribute('font-weight','700');t.setAttribute('fill','#fff');
+    t.textContent=p[0];
+    pg.appendChild(t);
+  });
+})();
+</script>
+</body>
+</html>
